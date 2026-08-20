@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="GAINS: Leveraging Inconsistent Human Intervention Signals in Reinforcement Learning">
+  <meta name="keywords" content="GAINS: Leveraging Inconsistent Human Intervention Signals in Reinforcement Learning, GAINS">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <title>GAINS: Leveraging Inconsistent Human Intervention Signals in Reinforcement Learning</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.png" type="image/png" sizes="72x72">
+  <link rel="icon" href="./static/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./static/images/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="./static/images/favicon.png">
+
+  <script src="./static/js/jquerymin351.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script defer src="./static/js/hang-carousel.js"></script>
+</head>
+
+<body>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container is-max-desktop site-nav-inner">
+      <a class="site-mark" href="#top" aria-label="GAINS home">GAINS</a>
+      <div class="site-nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#conclusion">Conclusion</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero is-light publication-header" id="top">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <p class="publication-kicker">Human-in-the-Loop Reinforcement Learning</p>
+            <h1 class="title is-1 publication-title">
+              <strong><span class="brand-name">GAINS</span>: Leveraging Inconsistent Human Intervention Signals in Reinforcement Learning</strong>
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block" style="font-size: 100%;"><a href="https://zxylijinbu.github.io/" target="_blank" style="color: rgb(129, 49, 165) !important; text-decoration: none;">Xinyi Zhang<sup>1,2,*</sup></a>,
+                <a href="https://nuomizai.github.io/" target="_blank" style="color: rgb(129, 49, 165) !important; text-decoration: none;">Yinuo Zhao<sup>3,2,*</sup></a>, 
+                Pei Ren<sup>2</sup><sup>&#8224;</sup>, Lechun Jiang<sup>4,2</sup>, Huiqian Jin<sup>4,2</sup>, Lei Sun<sup>4</sup>, Dapeng Wu<sup>3</sup>,<br>
+                Zhengping Che<sup>2</sup><sup>&#8224;</sup>, Chi Harold Liu<sup>1</sup>, Jian Tang<sup>2,✉</sup></span>
+              <div class="author-note"> <sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>&#8224;</sup> Project leader &nbsp;&nbsp; ✉ Corresponding author</div>
+              <div class="team-name">
+                <div><strong><sup>1</sup>Beijing Institute of Technology</strong></div>
+                <div><strong><sup>2</sup>Beijing Innovation Center of Humanoid Robotics</strong></div>
+                <div><strong><sup>3</sup>City University of Hong Kong</strong></div>
+                <div><strong><sup>4</sup>Nankai University</strong></div>
+              </div>
+            </div>
+            <div class="hero-links">
+              <a href="https://arxiv.org/abs/2608.15707" class="button is-rounded publication-button publication-button-primary" target="_blank" rel="noopener noreferrer">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper</span>
+              </a>
+              <a href="https://github.com/nuomizai/HIL-RL" class="button is-rounded publication-button publication-button-secondary" target="_blank" rel="noopener noreferrer">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>  
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-section" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 section-heading">Abstract</h2>
+          <div class="content has-text-justified content-block">
+            <p>
+              Correcting robot manipulation policies through human intervention holds great promise for real-world deployment, yet human operators are inherently imperfect in both the actions they provide and the timing of their intervention signals. While the former has been extensively discussed in reinforcement learning (RL), the latter remains underexplored. At high control frequencies, human intervention signals are often delayed and inconsistent across time and state space. In this work, we present <strong class="brand-name">GAINS</strong>, a framework for 
+              levera<strong class="brand-name">G</strong>ing inconsistent hum<strong class="brand-name">A</strong>n <strong class="brand-name">I</strong>nterventio<strong class="brand-name">N</strong> <strong class="brand-name">S</strong>ignals 
+              in reinforcement learning. At the core of <strong class="brand-name">GAINS</strong>, we employ distributional RL with quantile Q-networks to explicitly model uncertainty in intervention signals, capturing the inherent variability in human feedback. Building on this distributional representation, we introduce a pessimistic exploration strategy that ensures safe and sample-efficient learning under human corrections.
+              We evaluate <strong class="brand-name">GAINS</strong> on four diverse simulated manipulation tasks and three challenging real-world scenarios against state-of-the-art intervention-based methods. <strong class="brand-name">GAINS</strong> achieves a 22% higher task success rate than RLIF and improves recovery success by up to 44% in failure scenarios. These results suggest that explicitly modeling and adapting to human imperfection is crucial for deploying intervention-based learning in real-world robotic systems. 
+            </p>
+          </div>
+          <div class="result-highlights" aria-label="Key results">
+            <div class="result-highlight">
+              <strong>+22%</strong>
+              <span>task success rate over RLIF</span>
+            </div>
+            <div class="result-highlight">
+              <strong>+44%</strong>
+              <span>recovery success in failure scenarios</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-section" id="method">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full-width has-text-centered">
+          <h2 class="title is-3 section-heading">Method</h2>
+          <figure class="figure-card figure-center">
+            <img src="./static/images/overview.png" alt="GAINS method overview" class="img-responsive">
+          </figure>
+          <div class="content has-text-justified content-block">
+            <p>
+              <strong class="brand-name">GAINS</strong> leverages truncated distributional Q estimation to capture mixed learning signals arising from inconsistent interventions and sparse task rewards. 
+              Building on this distributional representation, we further introduce a reward-scaled Huber loss and a pessimistic exploration strategy,
+              enabling safe yet efficient online learning.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section page-section" id="experiments">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 section-heading has-text-centered">Experiments</h2>
+      <div class="content has-text-justified content-block">
+        <!-- <p>
+          The video below demonstrates the training process of <strong>HIL-RM</strong>. 
+          The green bounding box indicates autonomous robot actions, while the red bounding box indicates periods of human intervention.
+        </p> -->
+      </div>
+      <br>
+      <h3 class="title is-4 experiment-subheading" id="human-intervention">Human Intervention</h3>
+      <p>
+        <strong class="brand-name">GAINS</strong> provides a unified real-sim HIL-RL training system.
+         Human operators can intervene through different devices in either simulation or real-world tasks, 
+         while the training pipeline is unified under an asynchronous actor--critic learning framework built on LeRobot. 
+         This modular design decouples teleoperation, environment interaction, data collection, and policy learning, 
+         making the system easy to extend to new robots, methods, tasks, and intervention interfaces.
+      </p>
+      <br>
+      <p>Pressing the space bar triggers human intervention in simulation.
+         In the illustration, <b><span style="color: #e74c3c;">red</span></b> indicates active human intervention, 
+         while <b><span style="color: #27ae60;">green</span></b> denotes autonomous robot behavior.
+      </p>
+      <div class="experiment-tasks intervention-media">
+        <div class="experiment-task-group">
+          <div class="experiment-task-videos">
+            <div class="video-card has-text-centered">
+              <img src="./static/images/interface.png" alt="GAINS HIL-RL training interface" class="intervention-image">
+              <p><b>System Structure in <span class="brand-name">GAINS</span></b></p>
+            </div>
+            <div class="video-card has-text-centered">
+              <img src="./static/videos/control_keyboard.gif" alt="Human intervention with keyboard" class="intervention-image">
+              <p><b>Intervention in HIL-RM</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h3 class="title is-4 experiment-subheading" id="training-process">Training Process in HIL-RM</h3>
+      <p>
+        The video below demonstrates the training process in <strong>HIL-RM</strong>. 
+        The <b><span style="color: #27ae60;">green</span></b> bounding box indicates autonomous robot actions, while the <b><span style="color: #e74c3c;">red</span></b> bounding box indicates periods of human intervention.
+        ✓ indicates task success, and ✗ indicates task failure.
+      </p>
+      <div class="experiment-tasks">
+        <div class="experiment-task-group">
+          <div class="experiment-task-videos">
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/pick_s.mp4" type="video/mp4">
+              </video>
+              <p><b>Pick-Cube success case</b></p>
+            </div>
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/pick_f.mp4" type="video/mp4">
+              </video>
+              <p><b>Pick-Cube failure case</b></p>
+            </div>
+          </div>
+        </div>
+        <div class="experiment-task-group">
+          <div class="experiment-task-videos">
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/cabinet_s.mp4" type="video/mp4">
+              </video>
+              <p><b>Open-Cabinet success case</b></p>
+            </div>
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/cabinet_f.mp4" type="video/mp4">
+              </video>
+              <p><b>Open-Cabinet failure case</b></p>
+            </div>
+          </div>
+        </div>
+        <div class="experiment-task-group">
+          <div class="experiment-task-videos">
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/arrange_s.mp4" type="video/mp4">
+              </video>
+              <p><b>Arrange-Boxes success case</b></p>
+            </div>
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/arrange_f.mp4" type="video/mp4">
+              </video>
+              <p><b>Arrange-Boxes failure case</b></p>
+            </div>
+          </div>
+        </div>
+        <div class="experiment-task-group">
+          <div class="experiment-task-videos">
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/rope_s.mp4" type="video/mp4">
+              </video>
+              <p><b>Straighten-Rope success case</b></p>
+            </div>
+            <div class="video-card has-text-centered">
+              <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                <source src="./static/videos/rope_f.mp4" type="video/mp4">
+              </video>
+              <p><b>Straighten-Rope failure case</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="title is-4 experiment-subheading" id="real-world">Real-World Manipulation Experiments</h3>
+      <p>
+        We evaluate <strong class="brand-name">GAINS</strong> on two challenging real-world manipulation tasks:
+        Pick-Spoon on a UR5 robot and Insert-USB On a Franka Emika robot. 
+        The videos below demonstrate the human-in-the-loop training process on real robotic platforms.
+        As training progresses, the frequency of human interventions gradually decreases, 
+        while the task success rate steadily improves, indicating that the robot becomes increasingly capable of completing the tasks autonomously.
+      </p>
+      <div class="experiment-video-tasks">
+        <div class="experiment-video-pair">
+          <div class="experiment-video-pair-videos">
+            <div class="video-card has-text-centered video-card-compact">
+              <div class="video-card-media">
+                <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                  <source src="./static/videos/pick_spoon_3.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="video-card has-text-centered">
+              <div class="video-card-media">
+                <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                  <source src="./static/videos/success_intervention_pick-spoon.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+          <p class="experiment-video-caption"><b>Pick-Spoon on UR5</b></p>
+        </div>
+
+        <div class="experiment-video-pair">
+          <div class="experiment-video-pair-videos">
+            <div class="video-card has-text-centered video-card-compact">
+              <div class="video-card-media">
+                <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                  <source src="./static/videos/insert_usb_3.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="video-card has-text-centered">
+              <div class="video-card-media">
+                <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                  <source src="./static/videos/success_intervention_insert-usb.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+          <p class="experiment-video-caption"><b>Insert-USB on Franka Emika</b></p>
+        </div>
+      </div>
+
+      <h3 class="title is-4 experiment-subheading" id="continuous-evaluation"> Continuous Success in Real-World Manipulation Tasks</h3>
+      <p>
+        We evaluate <strong class="brand-name">GAINS</strong> on Pick-Spoon and Insert-USB. 
+        The videos below demonstrate the evaluation results on real robotic platforms.
+      </p>
+      <div class="experiment-video-tasks experiment-video-tasks-row">
+        <div class="experiment-video-pair">
+          <div class="experiment-video-pair-videos">
+            <div class="video-card has-text-centered">
+              <div class="video-card-media">
+                <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                  <source src="./static/videos/eval_pick_spoon.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+          <p class="experiment-video-caption"><b>Pick-Spoon on UR5</b></p>
+        </div>
+
+        <div class="experiment-video-pair">
+          <div class="experiment-video-pair-videos">
+            <div class="video-card has-text-centered">
+              <div class="video-card-media">
+                <video class="page-video" playsinline autoplay controls muted loop preload="metadata">
+                  <source src="./static/videos/eval_insert_usb_.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+          <p class="experiment-video-caption"><b>Insert-USB on Franka Emika</b></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="section page-section" id="conclusion">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 section-heading has-text-centered">Conclusion</h2>
+          <div class="content has-text-justified content-block">
+            <p>
+              In this work we propose <strong class="brand-name">GAINS</strong>, a human-in-the-loop reinforcement learning (HIL-RL) framework that leverages inconsistent human interventions via distributional Q estimation. Unlike prior methods that rely on scalar Q-functions and thus fail to fully capture the multimodal nature of human feedback, our approach provides a more expressive modeling of human interventions. We demonstrate that distributional RL with a reward-scaled Huber loss and a pessimistic exploration strategy significantly improves success rates, and can even surpass expert-level performance, enabling efficient and safe online learning. To further substantiate our approach, we also evaluated its effectiveness on two real-world robotic systems. Beyond these results, we introduce <strong>HIL-RM</strong>, a benchmark with built-in expert policies, to facilitate fair and reproducible evaluation, comprising four challenging sparse-reward manipulation tasks, with the potential to support broader research on HIL-RL.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer has-text-centered">
+    <div class="container is-max-desktop">
+      <p><strong>GAINS</strong> · Leveraging Inconsistent Human Intervention Signals in Reinforcement Learning</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
