@@ -92,7 +92,7 @@
               Correcting robot manipulation policies through human intervention holds great promise for real-world deployment, yet human operators are inherently imperfect in both the actions they provide and the timing of their intervention signals. While the former has been extensively discussed in reinforcement learning (RL), the latter remains underexplored. At high control frequencies, human intervention signals are often delayed and inconsistent across time and state space. In this work, we present <strong class="brand-name">GAINS</strong>, a framework for 
               levera<strong class="brand-name">G</strong>ing inconsistent hum<strong class="brand-name">A</strong>n <strong class="brand-name">I</strong>nterventio<strong class="brand-name">N</strong> <strong class="brand-name">S</strong>ignals 
               in reinforcement learning. At the core of <strong class="brand-name">GAINS</strong>, we employ distributional RL with quantile Q-networks to explicitly model uncertainty in intervention signals, capturing the inherent variability in human feedback. Building on this distributional representation, we introduce a pessimistic exploration strategy that ensures safe and sample-efficient learning under human corrections.
-              We evaluate <strong class="brand-name">GAINS</strong> on four diverse simulated manipulation tasks and three challenging real-world scenarios against state-of-the-art intervention-based methods. <strong class="brand-name">GAINS</strong> achieves a 22% higher task success rate than RLIF and improves recovery success by up to 44% in failure scenarios. These results suggest that explicitly modeling and adapting to human imperfection is crucial for deploying intervention-based learning in real-world robotic systems. 
+              We evaluate <strong class="brand-name">GAINS</strong> on four diverse simulated manipulation tasks and two challenging real-world scenarios against state-of-the-art intervention-based methods. <strong class="brand-name">GAINS</strong> achieves a 22% higher task success rate than RLIF and improves recovery success by up to 43% in failure scenarios. These results suggest that explicitly modeling and adapting to human imperfection is crucial for deploying intervention-based learning in real-world robotic systems. 
             </p>
           </div>
           <div class="result-highlights" aria-label="Key results">
@@ -101,7 +101,7 @@
               <span>task success rate over RLIF</span>
             </div>
             <div class="result-highlight">
-              <strong>+44%</strong>
+              <strong>+43%</strong>
               <span>recovery success in failure scenarios</span>
             </div>
           </div>
